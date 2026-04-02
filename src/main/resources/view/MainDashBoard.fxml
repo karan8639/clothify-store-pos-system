@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.soviaatelier.controller.MainDashboardController"
+      styleClass="main-root"
+      stylesheets="@../css/Style.css"
+      prefWidth="1280" prefHeight="760">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <VBox styleClass="sidebar" prefWidth="220" minWidth="220">
+
+        <!-- Brand -->
+        <VBox styleClass="sidebar-brand" spacing="2">
+            <Label text="✦ Clothify" styleClass="sidebar-brand-name"/>
+            <Label text="SoviaAtelier POS" styleClass="sidebar-brand-tag"/>
+        </VBox>
+
+        <!-- Nav items -->
+        <Label text="MAIN MENU" styleClass="sidebar-section-label"/>
+
+        <AnchorPane fx:id="navDashboard" styleClass="nav-item" onMouseClicked="#navDashboard">
+            <HBox spacing="0" alignment="CENTER_LEFT" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                  AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+                <Label text="⬛" styleClass="nav-icon" style="-fx-font-size:14px;"/>
+                <Label text="Dashboard" styleClass="nav-label"/>
+            </HBox>
+        </AnchorPane>
+
+        <AnchorPane fx:id="navPOS" styleClass="nav-item" onMouseClicked="#navPOS">
+            <HBox spacing="0" alignment="CENTER_LEFT" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                  AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+                <Label text="◈" styleClass="nav-icon" style="-fx-font-size:16px;"/>
+                <Label text="Point of Sale" styleClass="nav-label"/>
+            </HBox>
+        </AnchorPane>
+
+        <AnchorPane fx:id="navInventory" styleClass="nav-item" onMouseClicked="#navInventory">
+            <HBox spacing="0" alignment="CENTER_LEFT" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                  AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+                <Label text="▦" styleClass="nav-icon" style="-fx-font-size:15px;"/>
+                <Label text="Inventory" styleClass="nav-label"/>
+            </HBox>
+        </AnchorPane>
+
+        <AnchorPane fx:id="navCustomers" styleClass="nav-item" onMouseClicked="#navCustomers">
+            <HBox spacing="0" alignment="CENTER_LEFT" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                  AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+                <Label text="◉" styleClass="nav-icon" style="-fx-font-size:15px;"/>
+                <Label text="Customers" styleClass="nav-label"/>
+            </HBox>
+        </AnchorPane>
+
+        <AnchorPane fx:id="navOrders" styleClass="nav-item" onMouseClicked="#navOrders">
+            <HBox spacing="0" alignment="CENTER_LEFT" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                  AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+                <Label text="≡" styleClass="nav-icon" style="-fx-font-size:18px;"/>
+                <Label text="Order History" styleClass="nav-label"/>
+            </HBox>
+        </AnchorPane>
+
+        <AnchorPane fx:id="navReports" styleClass="nav-item" onMouseClicked="#navReports">
+            <HBox spacing="0" alignment="CENTER_LEFT" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                  AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+                <Label text="◑" styleClass="nav-icon" style="-fx-font-size:15px;"/>
+                <Label text="Reports" styleClass="nav-label"/>
+            </HBox>
+        </AnchorPane>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- User + Logout -->
+        <VBox styleClass="sidebar-bottom" spacing="12">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <StackPane styleClass="user-avatar">
+                    <Label text="A" style="-fx-text-fill: #0A0A0A; -fx-font-weight: bold; -fx-font-size:14px;"/>
+                </StackPane>
+                <VBox spacing="1">
+                    <Label fx:id="lblWelcome" text="Administrator" styleClass="user-name" maxWidth="130" wrapText="false"/>
+                    <Label fx:id="lblRole" text="ADMIN" styleClass="user-role"/>
+                </VBox>
+            </HBox>
+            <Button text="⏻  Sign Out" styleClass="logout-btn" maxWidth="Infinity"
+                    onAction="#handleLogout"/>
+        </VBox>
+    </VBox>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <VBox HBox.hgrow="ALWAYS">
+
+        <!-- Top Bar -->
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="0">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Clothify POS" styleClass="top-bar-title"/>
+                <Label fx:id="lblDate" text="" styleClass="top-bar-subtitle"/>
+            </VBox>
+            <Label fx:id="lblRoleHeader" text="" styleClass="top-date-label"/>
+        </HBox>
+
+        <!-- Content Pane — pages load here -->
+        <StackPane fx:id="contentPane" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: #0E0E0E;"/>
+    </VBox>
+</HBox>

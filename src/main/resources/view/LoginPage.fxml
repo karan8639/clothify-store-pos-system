@@ -1,69 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.Group?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.effect.GaussianBlur?>
-<?import javafx.scene.effect.InnerShadow?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Text?>
 
-<StackPane cacheShape="false" centerShape="false" disable="true" prefHeight="518.0" prefWidth="764.0" scaleShape="true" style="-fx-background-color: #f5f5f0;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <AnchorPane>
-         <children>
-            <Group>
-               <children>
-                  <Pane prefHeight="516.0" prefWidth="752.0" style="-fx-background-color: 24637;">
-                     <children>
-                        <ImageView fitHeight="543.0" fitWidth="344.0" layoutX="417.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../img/extend.png" />
-                           </image>
-                        </ImageView>
-                        <ImageView fitHeight="527.0" fitWidth="527.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../img/Gemini_Generated_Image_lozuf0lozuf0lozu.png" />
-                           </image>
-                        </ImageView>
-                        <AnchorPane cache="true" cacheHint="QUALITY" cacheShape="false" centerShape="false" depthTest="DISABLE" disable="true" layoutX="438.0" layoutY="86.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mouseTransparent="true" prefHeight="348.0" prefWidth="289.0" scaleShape="false" styleClass="login-card" stylesheets="@../css/Style.css">
-                           <effect>
-                              <InnerShadow choke="0.57" height="63.17" offsetX="10.0" radius="32.825" width="70.13">
-                                 <input>
-                                    <GaussianBlur radius="25.61" />
-                                 </input>
-                              </InnerShadow>
-                           </effect>
-                           <children>
-                              <PasswordField editable="false" layoutX="68.0" layoutY="184.0" style="-fx-background-color: white;" styleClass="text-field" stylesheets="@../css/Style.css" />
-                              <Text fontSmoothingType="LCD" layoutX="71.0" layoutY="58.0" smooth="false" strokeType="OUTSIDE" strokeWidth="0.0" text="Sovia Atelier" wrappingWidth="146.5576171875">
-                                 <font>
-                                    <Font name="Baskerville Old Face" size="29.0" />
-                                 </font>
-                              </Text>
-                              <TextField editable="false" layoutX="68.0" layoutY="136.0" style="-fx-background-color: gray;" />
-                           </children>
-                        </AnchorPane>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Room Information">
-                           <font>
-                              <Font name="System Bold" size="34.0" />
-                           </font>
-                        </Text>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Room Information">
-                           <font>
-                              <Font name="System Bold" size="34.0" />
-                           </font>
-                        </Text>
-                     </children>
-                  </Pane>
-               </children>
-            </Group>
-         </children>
-      </AnchorPane>
-   </children>
-</StackPane>
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.soviaatelier.controller.LoginController"
+      styleClass="login-root"
+      stylesheets="@../css/Style.css"
+      prefWidth="960" prefHeight="600">
+
+    <!-- LEFT: Branding Panel -->
+    <VBox styleClass="login-left-panel"
+          prefWidth="420" alignment="CENTER"
+          spacing="0">
+        <padding><Insets top="0" right="40" bottom="0" left="40"/></padding>
+
+        <!-- Decorative gold top bar -->
+        <Region prefHeight="4" prefWidth="420"
+                style="-fx-background-color: linear-gradient(to right, transparent, #D4AF37, transparent);"/>
+
+        <VBox alignment="CENTER" spacing="16" VBox.vgrow="ALWAYS">
+            <!-- Brand icon/logo area -->
+            <Label text="✦"
+                   style="-fx-font-size: 48px; -fx-text-fill: #D4AF37;
+                           -fx-effect: dropshadow(gaussian, rgba(212,175,55,0.6), 24, 0.3, 0, 0);"/>
+
+            <Label text="Sovia Atelier" styleClass="login-brand-title"/>
+            <Label text="Clothify" style="-fx-font-family: 'Garamond','Georgia',serif;
+                                          -fx-font-size: 16px; -fx-text-fill: #9A8040;
+                                          -fx-letter-spacing: 8px;"/>
+
+            <Region prefHeight="20"/>
+
+            <Label text="Luxury, Simplified." styleClass="login-brand-tagline"/>
+
+            <Region prefHeight="60"/>
+
+            <!-- Feature bullets -->
+            <VBox spacing="14" alignment="CENTER_LEFT" maxWidth="260">
+                <Label text="◈  Point of Sale — Fast Checkout"
+                       style="-fx-font-size: 12px; -fx-text-fill: #4A3A22;"/>
+                <Label text="◈  Real-Time Inventory Tracking"
+                       style="-fx-font-size: 12px; -fx-text-fill: #4A3A22;"/>
+                <Label text="◈  Customer Loyalty Programme"
+                       style="-fx-font-size: 12px; -fx-text-fill: #4A3A22;"/>
+                <Label text="◈  Sales Reports &amp; Analytics"
+                       style="-fx-font-size: 12px; -fx-text-fill: #4A3A22;"/>
+            </VBox>
+        </VBox>
+
+        <!-- Decorative gold bottom bar -->
+        <Region prefHeight="4" prefWidth="420"
+                style="-fx-background-color: linear-gradient(to right, transparent, #D4AF37, transparent);"/>
+    </VBox>
+
+    <!-- Vertical gold divider -->
+    <Region prefWidth="1"
+            style="-fx-background-color: linear-gradient(to bottom, transparent, #D4AF37 40%, #D4AF37 60%, transparent);"/>
+
+    <!-- RIGHT: Login Form -->
+    <VBox HBox.hgrow="ALWAYS" alignment="CENTER" spacing="0"
+          style="-fx-background-color: #0A0A0A;">
+        <padding><Insets top="0" right="60" bottom="0" left="60"/></padding>
+
+        <VBox fx:id="loginCard" styleClass="login-card" maxWidth="380"
+              spacing="0" opacity="0">
+
+            <VBox spacing="4">
+                <Label text="Welcome Back" styleClass="login-card-title"/>
+                <Label text="Sign in to access the POS system" styleClass="login-card-subtitle"/>
+            </VBox>
+
+            <Region prefHeight="32"/>
+
+            <VBox spacing="6">
+                <Label text="USERNAME" styleClass="login-label"/>
+                <TextField fx:id="txtUsername" styleClass="login-field"
+                           promptText="Enter your username"/>
+            </VBox>
+
+            <Region prefHeight="18"/>
+
+            <VBox spacing="6">
+                <Label text="PASSWORD" styleClass="login-label"/>
+                <PasswordField fx:id="txtPassword" styleClass="login-field"
+                               promptText="Enter your password"/>
+            </VBox>
+
+            <Region prefHeight="8"/>
+
+            <Label fx:id="lblError" styleClass="login-error"
+                   text="" visible="false" wrapText="true" maxWidth="320"/>
+
+            <Region prefHeight="24"/>
+
+            <Button fx:id="btnLogin" text="Sign In"
+                    styleClass="login-btn" maxWidth="Infinity"
+                    onAction="#handleLogin"/>
+
+            <Region prefHeight="24"/>
+
+            <Label styleClass="login-footer" alignment="CENTER" maxWidth="Infinity"
+                   text="Default: admin / admin123  ·  SQLite Local DB"/>
+        </VBox>
+    </VBox>
+</HBox>

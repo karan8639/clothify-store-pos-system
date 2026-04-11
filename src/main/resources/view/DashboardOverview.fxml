@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.soviaatelier.controller.DashboardOverviewController"
+      styleClass="content-area"
+      stylesheets="@../css/Style.css"
+      spacing="24">
+    <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
+
+    <!-- Greeting -->
+    <VBox spacing="4">
+        <Label fx:id="lblGreeting" text="Good Morning — Here's your store at a glance"
+               style="-fx-font-family:'Garamond','Georgia',serif; -fx-font-size:24px;
+                       -fx-text-fill: #F5F0E8; -fx-font-weight: bold;"/>
+        <Region prefHeight="1" style="-fx-background-color: linear-gradient(to right,#D4AF37,transparent);
+                                       -fx-opacity:0.4;"/>
+    </VBox>
+
+    <!-- KPI Cards Row 1 — Sales -->
+    <Label text="SALES OVERVIEW" style="-fx-font-size:9px; -fx-text-fill:#5A4A30;
+                                         -fx-font-weight:bold; -fx-letter-spacing:2px;"/>
+    <HBox spacing="16">
+        <VBox styleClass="stat-card stat-card-gold" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="TODAY'S SALES" styleClass="stat-label"/>
+            <Label fx:id="lblTodaySales" text="Rs. 0.00" styleClass="stat-value"/>
+            <Label text="Revenue generated today" style="-fx-font-size:10px; -fx-text-fill:#4A3A20;"/>
+        </VBox>
+        <VBox styleClass="stat-card stat-card-gold" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="MONTHLY SALES" styleClass="stat-label"/>
+            <Label fx:id="lblMonthlySales" text="Rs. 0.00" styleClass="stat-value"/>
+            <Label text="Revenue this month" style="-fx-font-size:10px; -fx-text-fill:#4A3A20;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="TODAY'S ORDERS" styleClass="stat-label"/>
+            <Label fx:id="lblTodayOrders" text="0" styleClass="stat-value-normal"/>
+            <Label text="Transactions completed" style="-fx-font-size:10px; -fx-text-fill:#3A3A3A;"/>
+        </VBox>
+    </HBox>
+
+    <!-- KPI Cards Row 2 — Operations -->
+    <Label text="STORE OPERATIONS" style="-fx-font-size:9px; -fx-text-fill:#5A4A30;
+                                           -fx-font-weight:bold; -fx-letter-spacing:2px;"/>
+    <HBox spacing="16">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="TOTAL PRODUCTS" styleClass="stat-label"/>
+            <Label fx:id="lblTotalProducts" text="0" styleClass="stat-value-normal"/>
+            <Label text="Items in inventory" style="-fx-font-size:10px; -fx-text-fill:#3A3A3A;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="LOW STOCK ITEMS" styleClass="stat-label"/>
+            <Label fx:id="lblLowStock" text="0" style="-fx-font-family:'Garamond','Georgia',serif;
+                                                         -fx-font-size:30px; -fx-font-weight:bold;
+                                                         -fx-text-fill:#E74C3C;"/>
+            <Label text="Items with ≤ 5 units" style="-fx-font-size:10px; -fx-text-fill:#3A3A3A;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="TOTAL CUSTOMERS" styleClass="stat-label"/>
+            <Label fx:id="lblTotalCustomers" text="0" styleClass="stat-value-normal"/>
+            <Label text="Registered members" style="-fx-font-size:10px; -fx-text-fill:#3A3A3A;"/>
+        </VBox>
+    </HBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <Label text="✦  Clothify POS  ·  SoviaAtelier  ·  Luxury, Simplified."
+           style="-fx-font-family:'Garamond','Georgia',serif; -fx-font-size:12px;
+                   -fx-text-fill:#2E2820; -fx-alignment:CENTER;" maxWidth="Infinity"
+           alignment="CENTER"/>
+</VBox>

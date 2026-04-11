@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.soviaatelier.controller.ReportsController"
+      stylesheets="@../css/Style.css"
+      style="-fx-background-color:#0E0E0E;"
+      spacing="28">
+    <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Reports &amp; Analytics" styleClass="section-title"/>
+            <Label fx:id="lblReportDate" text="" styleClass="section-subtitle"/>
+        </VBox>
+        <Button text="↻  Refresh" styleClass="gold-btn" onAction="#handleRefresh"/>
+    </HBox>
+
+    <Region prefHeight="1"
+            style="-fx-background-color:linear-gradient(to right,#D4AF37,transparent); -fx-opacity:0.3;"/>
+
+    <!-- Sales KPIs -->
+    <Label text="SALES PERFORMANCE" style="-fx-font-size:9px; -fx-text-fill:#5A4A30;
+                                            -fx-font-weight:bold; -fx-letter-spacing:2px;"/>
+    <HBox spacing="16" alignment="CENTER">
+        <VBox styleClass="report-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="💰" styleClass="report-card-icon"/>
+            <Label text="TODAY'S SALES" styleClass="report-card-title"/>
+            <Label fx:id="lblTodaySales" text="Rs. 0.00" styleClass="report-card-value"/>
+            <Label text="Revenue generated today" styleClass="report-card-desc"/>
+        </VBox>
+        <VBox styleClass="report-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="📈" styleClass="report-card-icon"/>
+            <Label text="MONTHLY SALES" styleClass="report-card-title"/>
+            <Label fx:id="lblMonthlySales" text="Rs. 0.00" styleClass="report-card-value"/>
+            <Label text="Revenue this month" styleClass="report-card-desc"/>
+        </VBox>
+        <VBox styleClass="report-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="🛒" styleClass="report-card-icon"/>
+            <Label text="TODAY'S ORDERS" styleClass="report-card-title"/>
+            <Label fx:id="lblTodayOrders" text="0"
+                   style="-fx-font-family:'Garamond','Georgia',serif; -fx-font-size:32px;
+                           -fx-font-weight:bold; -fx-text-fill:#D4AF37;" />
+            <Label text="Transactions today" styleClass="report-card-desc"/>
+        </VBox>
+    </HBox>
+
+    <!-- Inventory &amp; Customer KPIs -->
+    <Label text="OPERATIONS OVERVIEW" style="-fx-font-size:9px; -fx-text-fill:#5A4A30;
+                                              -fx-font-weight:bold; -fx-letter-spacing:2px;"/>
+    <HBox spacing="16" alignment="CENTER">
+        <VBox styleClass="report-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="📦" styleClass="report-card-icon"/>
+            <Label text="TOTAL PRODUCTS" styleClass="report-card-title"/>
+            <Label fx:id="lblTotalProducts" text="0"
+                   style="-fx-font-family:'Garamond','Georgia',serif; -fx-font-size:32px;
+                           -fx-font-weight:bold; -fx-text-fill:#F5F0E8;"/>
+            <Label text="Items in catalogue" styleClass="report-card-desc"/>
+        </VBox>
+        <VBox styleClass="report-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="⚠" styleClass="report-card-icon" style="-fx-text-fill:#E74C3C;"/>
+            <Label text="LOW STOCK ITEMS" styleClass="report-card-title"/>
+            <Label fx:id="lblLowStock" text="0"
+                   style="-fx-font-family:'Garamond','Georgia',serif; -fx-font-size:32px;
+                           -fx-font-weight:bold; -fx-text-fill:#E74C3C;"/>
+            <Label text="Products ≤ 5 units left" styleClass="report-card-desc"/>
+        </VBox>
+        <VBox styleClass="report-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="👥" styleClass="report-card-icon"/>
+            <Label text="TOTAL CUSTOMERS" styleClass="report-card-title"/>
+            <Label fx:id="lblTotalCustomers" text="0"
+                   style="-fx-font-family:'Garamond','Georgia',serif; -fx-font-size:32px;
+                           -fx-font-weight:bold; -fx-text-fill:#F5F0E8;"/>
+            <Label text="Registered members" styleClass="report-card-desc"/>
+        </VBox>
+    </HBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <Label text="✦  Clothify POS — Reports generated in real-time from SQLite local database"
+           style="-fx-font-size:11px; -fx-text-fill:#2A2218;" alignment="CENTER" maxWidth="Infinity"/>
+</VBox>

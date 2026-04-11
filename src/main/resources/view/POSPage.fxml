@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.soviaatelier.controller.POSController"
+      stylesheets="@../css/Style.css"
+      style="-fx-background-color:#0A0A0A;"
+      spacing="0">
+
+    <!-- LEFT: Product Browser -->
+    <VBox prefWidth="320" minWidth="280" spacing="12"
+          style="-fx-background-color:#0D0D0D; -fx-border-color:transparent #1A1A1A transparent transparent;
+                  -fx-border-width:0 1 0 0;">
+        <padding><Insets top="24" right="16" bottom="24" left="20"/></padding>
+
+        <Label text="Products" style="-fx-font-family:'Garamond','Georgia',serif;
+                                       -fx-font-size:18px; -fx-text-fill:#D4AF37; -fx-font-weight:bold;"/>
+
+        <TextField fx:id="txtProductSearch" styleClass="dark-field"
+                   promptText="🔍  Search products…"/>
+
+        <Label text="Double-click to add to cart"
+               style="-fx-font-size:10px; -fx-text-fill:#3A3A3A;"/>
+
+        <ListView fx:id="lstProducts" VBox.vgrow="ALWAYS" styleClass="list-view"/>
+    </VBox>
+
+    <!-- CENTER: Cart -->
+    <VBox HBox.hgrow="ALWAYS" spacing="14">
+        <padding><Insets top="24" right="16" bottom="24" left="20"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Cart" style="-fx-font-family:'Garamond','Georgia',serif;
+                                       -fx-font-size:20px; -fx-text-fill:#F5F0E8; -fx-font-weight:bold;"
+                   HBox.hgrow="ALWAYS"/>
+            <Button text="+ Add" styleClass="ghost-btn" onAction="#addSelectedToCart"/>
+            <Button text="Remove" styleClass="danger-btn" onAction="#removeSelectedFromCart"/>
+            <Button text="Clear All" styleClass="ghost-btn" onAction="#clearCart"/>
+        </HBox>
+
+        <TableView fx:id="tblCart" VBox.vgrow="ALWAYS" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="colCartProduct"  text="PRODUCT"  prefWidth="200"/>
+                <TableColumn fx:id="colCartQty"      text="QTY"      prefWidth="60"/>
+                <TableColumn fx:id="colCartPrice"    text="PRICE"    prefWidth="120"/>
+                <TableColumn fx:id="colCartSubtotal" text="SUBTOTAL" prefWidth="130"/>
+            </columns>
+            <placeholder>
+                <Label text="Cart is empty. Double-click a product to add."
+                       style="-fx-text-fill:#2A2A2A; -fx-font-size:13px;"/>
+            </placeholder>
+        </TableView>
+
+        <Label fx:id="lblStatus" text="" styleClass="status-label"/>
+    </VBox>
+
+    <!-- Divider -->
+    <Region prefWidth="1" style="-fx-background-color: #1A1A1A;"/>
+
+    <!-- RIGHT: Checkout Panel -->
+    <VBox prefWidth="280" minWidth="260" spacing="14"
+          style="-fx-background-color:#0D0D0D;">
+        <padding><Insets top="24" right="20" bottom="24" left="16"/></padding>
+
+        <Label text="Checkout" style="-fx-font-family:'Garamond','Georgia',serif;
+                                       -fx-font-size:18px; -fx-text-fill:#D4AF37; -fx-font-weight:bold;"/>
+
+        <VBox spacing="4">
+            <Label text="CUSTOMER" styleClass="form-label"/>
+            <ComboBox fx:id="cmbCustomer" maxWidth="Infinity"
+                      promptText="Walk-in Customer"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="DISCOUNT (Rs.)" styleClass="form-label"/>
+            <TextField fx:id="txtDiscount" styleClass="dark-field" promptText="0.00"/>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Totals Box -->
+        <VBox styleClass="total-box" spacing="10">
+            <HBox>
+                <Label text="Subtotal" styleClass="total-label" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblSubtotal" text="Rs. 0.00" styleClass="total-value"/>
+            </HBox>
+            <HBox>
+                <Label text="Discount" styleClass="total-label" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblDiscount" text="Rs. 0.00"
+                       style="-fx-font-size:14px; -fx-text-fill:#E74C3C; -fx-font-weight:bold;"/>
+            </HBox>
+            <Region prefHeight="4"
+                    style="-fx-background-color: linear-gradient(to right,transparent,#D4AF37,transparent);
+                            -fx-opacity:0.3;"/>
+            <HBox>
+                <Label text="TOTAL" styleClass="grand-total-label" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTotal" text="Rs. 0.00" styleClass="grand-total-value"/>
+            </HBox>
+        </VBox>
+
+        <Button fx:id="btnCheckout" text="✓  Complete Checkout"
+                styleClass="checkout-btn" maxWidth="Infinity"
+                onAction="#handleCheckout"/>
+
+        <!-- Receipt -->
+        <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true"
+                    style="-fx-background-color:transparent; -fx-border-color:transparent;">
+            <VBox fx:id="receiptBox" styleClass="receipt-box" spacing="0">
+                <Label fx:id="lblReceiptContent" styleClass="receipt-text"
+                       wrapText="true" maxWidth="260"/>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+</HBox>

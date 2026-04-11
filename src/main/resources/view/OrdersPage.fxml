@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.soviaatelier.controller.OrdersController"
+      stylesheets="@../css/Style.css"
+      style="-fx-background-color:#0E0E0E;"
+      spacing="0">
+
+    <!-- TOP: Toolbar -->
+    <HBox spacing="12" alignment="CENTER_LEFT"
+          style="-fx-padding: 20 28 14 28; -fx-border-color:transparent transparent #1A1A1A transparent;
+                  -fx-border-width:0 0 1 0;">
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Order History" styleClass="section-title"/>
+            <Label text="Browse all transactions" styleClass="section-subtitle"/>
+        </VBox>
+        <TextField fx:id="txtSearch" styleClass="dark-field"
+                   promptText="🔍  Search by order ID or customer…" prefWidth="220"/>
+        <DatePicker fx:id="dpFrom" promptText="From date" prefWidth="140"/>
+        <DatePicker fx:id="dpTo"   promptText="To date"   prefWidth="140"/>
+        <Button text="Filter" styleClass="gold-btn" onAction="#handleFilter"/>
+        <Button text="Clear" styleClass="ghost-btn" onAction="#handleClearFilter"/>
+    </HBox>
+
+    <!-- MAIN: Split — orders top, items bottom -->
+    <SplitPane orientation="VERTICAL" VBox.vgrow="ALWAYS"
+               style="-fx-background-color:transparent; -fx-border-color:transparent;">
+        <padding><Insets top="0" right="0" bottom="0" left="0"/></padding>
+
+        <!-- Orders Table -->
+        <VBox spacing="8" style="-fx-padding:16 28 8 28;">
+            <TableView fx:id="tblOrders" VBox.vgrow="ALWAYS" styleClass="table-view">
+                <columns>
+                    <TableColumn fx:id="colOrderId"  text="ORDER ID"  prefWidth="130"/>
+                    <TableColumn fx:id="colDate"     text="DATE"      prefWidth="160"/>
+                    <TableColumn fx:id="colCustomer" text="CUSTOMER"  prefWidth="160"/>
+                    <TableColumn fx:id="colStaff"    text="CASHIER"   prefWidth="140"/>
+                    <TableColumn fx:id="colTotal"    text="TOTAL"     prefWidth="120"/>
+                    <TableColumn fx:id="colStatus"   text="STATUS"    prefWidth="100"/>
+                </columns>
+                <placeholder>
+                    <Label text="No orders found." style="-fx-text-fill:#3A3A3A;"/>
+                </placeholder>
+            </TableView>
+
+            <Label fx:id="lblSummary" text="" style="-fx-font-size:11px; -fx-text-fill:#5A4A30;"/>
+        </VBox>
+
+        <!-- Order Items Detail -->
+        <VBox spacing="8" style="-fx-padding:8 28 16 28;">
+            <Label text="Order Items" style="-fx-font-size:12px; -fx-text-fill:#6A5A40;
+                                              -fx-font-weight:bold; -fx-letter-spacing:1px;"/>
+            <TableView fx:id="tblItems" VBox.vgrow="ALWAYS" styleClass="table-view">
+                <columns>
+                    <TableColumn fx:id="colItemProduct"  text="PRODUCT"  prefWidth="220"/>
+                    <TableColumn fx:id="colItemQty"      text="QTY"      prefWidth="80"/>
+                    <TableColumn fx:id="colItemPrice"    text="UNIT PRICE" prefWidth="130"/>
+                    <TableColumn fx:id="colItemSubtotal" text="SUBTOTAL" prefWidth="130"/>
+                </columns>
+                <placeholder>
+                    <Label text="Select an order to view items."
+                           style="-fx-text-fill:#3A3A3A;"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </SplitPane>
+</VBox>

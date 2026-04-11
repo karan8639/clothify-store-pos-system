@@ -104,7 +104,7 @@
             <Region prefHeight="24"/>
 
             <Label styleClass="login-footer" alignment="CENTER" maxWidth="Infinity"
-                   text="Default: admin / admin123  ·  SQLite Local DB"/>
+                   text=" "/>
         </VBox>
     </VBox>
 </HBox>

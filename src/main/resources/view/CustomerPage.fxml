@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.soviaatelier.controller.CustomerController"
+      stylesheets="@../css/Style.css"
+      style="-fx-background-color:#0E0E0E;"
+      spacing="0">
+
+    <!-- LEFT: Table -->
+    <VBox HBox.hgrow="ALWAYS" spacing="14">
+        <padding><Insets top="28" right="16" bottom="28" left="28"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Customers" styleClass="section-title"/>
+                <Label text="Manage registered customers and their loyalty points"
+                       styleClass="section-subtitle"/>
+            </VBox>
+            <Label fx:id="lblStatus" text="" styleClass="status-label"/>
+        </HBox>
+
+        <TextField fx:id="txtSearch" styleClass="dark-field"
+                   promptText="🔍  Search by name, email or phone…"
+                   prefWidth="340"/>
+
+        <TableView fx:id="tblCustomers" VBox.vgrow="ALWAYS" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="colId"     text="ID"       prefWidth="110"/>
+                <TableColumn fx:id="colName"   text="NAME"     prefWidth="170"/>
+                <TableColumn fx:id="colEmail"  text="EMAIL"    prefWidth="180"/>
+                <TableColumn fx:id="colPhone"  text="PHONE"    prefWidth="120"/>
+                <TableColumn fx:id="colSpend"  text="TOTAL SPEND" prefWidth="130"/>
+                <TableColumn fx:id="colPoints" text="POINTS"   prefWidth="80"/>
+            </columns>
+            <placeholder>
+                <Label text="No customers yet. Add your first customer →"
+                       style="-fx-text-fill:#3A3A3A; -fx-font-size:13px;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- Divider -->
+    <Region prefWidth="1" style="-fx-background-color: #1E1E1E;"/>
+
+    <!-- RIGHT: Form -->
+    <VBox prefWidth="280" minWidth="260" spacing="14">
+        <padding><Insets top="28" right="28" bottom="28" left="20"/></padding>
+
+        <Label text="Customer Details"
+               style="-fx-font-family:'Garamond','Georgia',serif; -fx-font-size:18px;
+                       -fx-text-fill:#D4AF37; -fx-font-weight:bold;"/>
+        <Region prefHeight="1" style="-fx-background-color:linear-gradient(to right,#D4AF37,transparent);
+                                       -fx-opacity:0.5;"/>
+
+        <VBox spacing="4">
+            <Label text="FULL NAME" styleClass="form-label"/>
+            <TextField fx:id="txtName" styleClass="dark-field" promptText="Customer name"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="EMAIL ADDRESS" styleClass="form-label"/>
+            <TextField fx:id="txtEmail" styleClass="dark-field" promptText="email@example.com"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="PHONE NUMBER" styleClass="form-label"/>
+            <TextField fx:id="txtPhone" styleClass="dark-field" promptText="+94 XXX XXX XXX"/>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <HBox spacing="10">
+            <Button fx:id="btnSave" text="Add Customer" styleClass="gold-btn"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#handleSave"/>
+            <Button text="Clear" styleClass="ghost-btn" onAction="#handleClear"/>
+        </HBox>
+        <Button fx:id="btnDelete" text="Delete Customer" styleClass="danger-btn"
+                maxWidth="Infinity" onAction="#handleDelete"/>
+    </VBox>
+</HBox>
